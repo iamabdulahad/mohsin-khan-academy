@@ -125,12 +125,11 @@ export default function Courses() {
     <div ref={root} className="overflow-x-clip">
       <Seo title={`Courses | ${site.name}`} description="The Communication Mastery Program, one-to-one consultation, career guidance and content creation guidance with Mohsin Bin Javed. In Bhopal and online." path="/courses/" />
 
-      <header className="courses-head wrap grid justify-items-center pb-12 pt-12 text-center nav:pb-16 nav:pt-16">
-        <p className="rounded-full bg-sun px-4 py-1.5 text-sm font-bold uppercase tracking-[0.12em]">Courses</p>
-        <h1 className="mt-5 max-w-[20ch] text-[clamp(2.2rem,4.6vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
-          Learn to speak, live and grow with Mohsin sir
-        </h1>
-        <p className="mt-4 text-lg font-semibold text-sky-deep">{batch}</p>
+      {/* A short heading, so the course cards are in view as the page opens */}
+      <header className="courses-head wrap grid justify-items-center pb-7 pt-7 text-center nav:pb-9 nav:pt-9">
+        <p className="rounded-full bg-sun px-3 py-1 text-xs font-bold uppercase tracking-[0.12em]">Courses</p>
+        <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight nav:text-4xl">Learn to speak, live and grow with Mohsin sir</h1>
+        <p className="mt-2 font-semibold text-sky-deep">{batch}</p>
       </header>
 
       <section aria-label="Courses and guidance" className="wrap grid gap-6 pb-24 nav:grid-cols-2 nav:gap-8 nav:pb-32">
