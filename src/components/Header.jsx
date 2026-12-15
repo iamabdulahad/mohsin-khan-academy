@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import Brand from './Brand.jsx'
 import { lockScroll } from '../lib/smooth.js'
+import { ScrollTrigger } from '../lib/gsap.js'
 import { nav, site, whatsappLink } from '../config/site.js'
 
 function VoiceLink({ to, label }) {
@@ -20,8 +21,31 @@ export default function Header() {
   const { pathname } = useLocation()
   const header = useRef(null)
   const toggle = useRef(null)
+  const [hidden, setHidden] = useState(false)
 
-  useEffect(() => { setOpen(false) }, [pathname])
+  useEffect(() => { setOpen(false); setHidden(false) }, [pathname])
+
+  // The bar slides away while you scroll down and comes back as soon as you scroll up.
+  // It stays near the top of the page, and while a section is pinned under it (the Home hero).
+  useEffect(() => {
+    let last = window.scrollY
+    let waiting = false
+    const update = () => {
+      waiting = false
+      const y = window.scrollY
+      if (y < 120 || ScrollTrigger.getAll().some((st) => st.pin && st.isActive)) { setHidden(false); last = y; return }
+      if (Math.abs(y - last) < 8) return
+      setHidden(y > last)
+      last = y
+    }
+    const onScroll = () => { if (!waiting) { waiting = true; requestAnimationFrame(update) } }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Other bars that stick under the header (the Videos topics) move up with it
+  const away = hidden && !open
+  useEffect(() => { document.documentElement.style.setProperty('--head', away ? '0rem' : '4.5rem') }, [away])
 
   useEffect(() => {
     if (!open) return undefined
@@ -48,7 +72,7 @@ export default function Header() {
   }, [open])
 
   return (
-    <header ref={header} className="sticky top-0 z-40 bg-paper">
+    <header ref={header} data-away={away} onFocus={() => setHidden(false)} className="site-header sticky top-0 z-40 bg-paper">
       <div className="wrap flex h-18 items-center justify-between gap-6">
         <Brand onClick={() => setOpen(false)} />
 
