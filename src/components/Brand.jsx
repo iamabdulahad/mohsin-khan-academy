@@ -6,7 +6,11 @@ export default function Brand({ onClick }) {
     <Link to="/" onClick={onClick} aria-label={`${site.name}, home`} className="inline-flex min-h-11 items-center">
       {site.logo
         ? <img src={site.logo} alt="" className="h-11 w-auto" />
-        : <span className="text-lg leading-none tracking-tight"><b className="font-extrabold">Mohsin Khan</b> <span className="font-normal">Academy</span></span>}
+        : (
+          <span className="whitespace-nowrap text-[1.35rem] font-extrabold leading-none tracking-tight min-[24rem]:text-[1.5rem] min-[72rem]:text-[1.8rem]">
+            Mohsin <span className="text-sky-deep">Bin Javed</span>
+          </span>
+        )}
     </Link>
   )
 }

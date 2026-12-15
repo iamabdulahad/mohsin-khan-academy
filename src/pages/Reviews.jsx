@@ -12,16 +12,16 @@ import Video from '../components/Video.jsx'
 const COLOURS = ['sky', 'sun', 'ink']
 
 // Search engines skip this page until every empty slot is filled or deleted
-const hasPlaceholders = reels.some((reel) => !reel.src) || reviews.some((review) => !review.id)
+const hasPlaceholders = reels.some((reel) => !reel.src && !reel.instagram) || reviews.some((review) => !review.id)
 
 const [featured, ...others] = reviews
 
 function ReviewVideo({ review }) {
-  const { id, name, length } = review
+  const { id, name, title, length } = review
   return (
     <div className="review-video">
       {id
-        ? <Video id={id} title={`Review by ${name}`} length={length} showTitle={false} />
+        ? <Video id={id} title={title ?? `Review by ${name}`} length={length} showTitle={false} />
         : (
           <div className={`grid aspect-video content-end rounded-xl p-4 nav:p-6 ${COVER[COLOURS[reviews.indexOf(review) % COLOURS.length]]}`}>
             <p className="font-bold">Placeholder</p>
@@ -33,11 +33,11 @@ function ReviewVideo({ review }) {
 }
 
 function ReviewText({ review, large = false }) {
-  const { name, course, line } = review
+  const { name, course, line, title } = review
   return (
     <div className={large ? '' : 'mt-4'}>
       <p className={large ? 'text-3xl font-extrabold leading-tight tracking-tight nav:text-5xl' : 'text-lg font-semibold leading-snug'}>
-        {line ? `“${line}”` : 'One sentence from the student’s video'}
+        {title ?? (line ? `“${line}”` : 'One sentence from the student’s video')}
       </p>
       <p className={large ? 'mt-6 text-lg' : 'mt-2'}>
         <b>{name ?? 'Student name'}</b>
@@ -72,12 +72,10 @@ export default function Reviews() {
 
   return (
     <div ref={root} className="pb-24 nav:pb-36">
-      <Seo title={`Student video reviews | ${site.name}`} description="Students of Mohsin Khan Academy talk about learning to speak English, in their own videos." path="/reviews/" hidden={hasPlaceholders} />
+      <Seo title={`Student video reviews | ${site.name}`} description="Students of Mohsin Bin Javed talk about what changed for them, in their own videos." path="/reviews/" hidden={hasPlaceholders} />
 
-      <header className="wrap pb-12 pt-12 nav:pb-16 nav:pt-20">
-        <h1 className="section-title max-w-[12ch] nav:text-[clamp(4rem,7.4vw,7rem)]!">Hear how they speak now.</h1>
-        <p className="mt-6 max-w-[50ch] text-lg leading-relaxed text-ink-soft">Every review here is a video, so you can listen to the student and decide for yourself.</p>
-      </header>
+      {/* A small title, so the student videos still start near the top */}
+      <h1 className="wrap pb-6 pt-8 text-3xl font-extrabold tracking-tight nav:pb-8 nav:pt-10 nav:text-4xl">Hear it from them</h1>
 
       {reels.length > 0 && <Reels reels={reels} />}
 

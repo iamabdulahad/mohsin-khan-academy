@@ -1,77 +1,176 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap, useGSAP } from '../lib/gsap.js'
-import { buyAction, courses, feeFacts } from '../config/courses.js'
-import { COVER, COVER_BUTTON } from '../lib/covers.js'
+import { courses } from '../config/courses.js'
+import { guidance } from '../config/guidance.js'
+import { videos } from '../config/videos.js'
 import { useBatchLine } from '../lib/useBatchLine.js'
 import { site, whatsappLink } from '../config/site.js'
 import Seo from '../components/Seo.jsx'
+import Questions from '../components/Questions.jsx'
+import VideoPlayer from '../components/VideoPlayer.jsx'
+
+const course = courses[0]
+const { consultation } = site
+
+// Every card: a video to watch, a few tags, the price and where to go next
+const cards = [
+  {
+    id: course.id,
+    badge: 'Live classes',
+    name: course.name,
+    line: `${course.facts.map(([, value]) => value).join(' · ')}. In Bhopal or online.`,
+    video: videos.mastery,
+    tags: ['Daily speaking', 'Topic-based', 'Personality'],
+    price: course.price ?? 'Ask on WhatsApp',
+    details: { to: `/courses/${course.id}`, label: 'Check course' },
+    action: course.buyLink ? { href: course.buyLink, label: 'Buy now' } : null,
+  },
+  {
+    id: 'consultation',
+    badge: 'One-to-one',
+    name: 'One-to-one Consultation',
+    line: 'A private call with Mohsin sir about your career, content, communication or personal life.',
+    video: videos.story,
+    tags: ['Career', 'Content', 'Personal life'],
+    price: consultation.price ?? 'Shown when you book',
+    details: { to: '/consultation', label: 'Check details' },
+    action: { href: consultation.bookLink, label: 'Book a call' },
+  },
+  ...guidance.map((item) => ({
+    id: item.id,
+    badge: 'In the consultation',
+    name: item.name,
+    line: item.summary,
+    video: item.id === 'career' ? videos.client : videos.content,
+    tags: item.id === 'career' ? ['Direction', 'Skills', 'Job or business'] : ['What to make', 'On camera', 'Consistency'],
+    price: 'Part of the consultation',
+    details: { to: '/consultation', label: 'Check details' },
+    action: null,
+  })),
+]
+
+// What makes the academy different. Each pair is one row of the comparison.
+const compare = [
+  ['You speak from the first class, every day', 'Weeks of grammar rules before you speak'],
+  ['Real topics you can use at work and at home', 'Textbook sentences you never use'],
+  ['Confidence and personality, not only words', 'Only vocabulary and tenses'],
+  ['Help with career and content creation too', 'English only, nothing after class'],
+  ['A mentor who knows your goals', 'A big class where nobody knows you'],
+]
+
+function Card({ card, onPlay }) {
+  return (
+    <article className="offer">
+      <button type="button" onClick={() => onPlay(card.video)} className="offer-thumb group" aria-label={`Play video: ${card.video.title}`}>
+        <img src={`/thumbs/${card.video.id}.webp`} alt="" width="1280" height="720" loading="lazy" />
+        <span className="offer-play" aria-hidden="true">
+          <svg viewBox="0 0 12 14" width="18" height="21"><path d="M0 0 12 7 0 14z" fill="currentColor" /></svg>
+        </span>
+        <span className="offer-badge">{card.badge}</span>
+      </button>
+
+      <ul className="mt-5 flex flex-wrap gap-2" aria-label="Topics">
+        {card.tags.map((tag) => <li key={tag} className="rounded-full bg-mist px-3 py-1 text-sm font-semibold">{tag}</li>)}
+      </ul>
+      <h2 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight nav:text-3xl">
+        <Link to={card.details.to} className="hover:underline">{card.name}</Link>
+      </h2>
+      <p className="mt-2 leading-relaxed text-ink-soft">{card.line}</p>
+
+      <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-6">
+        <p>
+          <span className="block text-sm font-semibold text-ink-soft">Price</span>
+          <span className="text-2xl font-extrabold">{card.price}</span>
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {card.action && (
+            <a href={card.action.href} target="_blank" rel="noreferrer" className="btn btn-sun">
+              {card.action.label}<span className="sr-only">: {card.name}</span>
+            </a>
+          )}
+          <Link to={card.details.to} className="btn btn-line">
+            {card.details.label} <span aria-hidden="true">→</span><span className="sr-only">: {card.name}</span>
+          </Link>
+        </div>
+      </div>
+    </article>
+  )
+}
 
 export default function Courses() {
   const root = useRef(null)
   const batch = useBatchLine()
+  const [playing, setPlaying] = useState(null)
 
   useGSAP(() => {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.utils.toArray('.match', root.current).forEach((row, i) => {
-        // The student speaks first, then the course answers
-        // The first one plays by itself, because it can already be on screen when the page opens
-        gsap.timeline(i === 0
-          ? { defaults: { ease: 'power2.out' } }
-          : { defaults: { ease: 'none' }, scrollTrigger: { trigger: row, start: 'top 88%', end: 'top 42%', scrub: 0.5 } })
-          .fromTo(row.querySelector('.need'), { clipPath: 'inset(0% 100% -20% 0%)' }, { clipPath: 'inset(0% 0% -20% 0%)', duration: 0.6 })
-          .fromTo(row.querySelector('.reply'), { scale: 0.82, opacity: 0.2 }, { scale: 1, opacity: 1, duration: 0.6 }, 0.35)
+      // The heading and cards come in as the page opens; each video picture settles into its frame
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .fromTo('.courses-head > *', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.08 })
+        .fromTo('.offer', { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.1 }, '-=0.3')
+        .fromTo('.offer-thumb img', { scale: 1.18 }, { scale: 1, duration: 1.2, stagger: 0.1 }, '<')
+
+      // Comparison: our side slides in from the left, the usual way from the right
+      gsap.utils.toArray('.compare-row').forEach((row) => {
+        gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 88%', end: 'top 60%', scrub: 0.5 } })
+          .fromTo(row.children[0], { x: -80, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: 'none' })
+          .fromTo(row.children[1], { x: 80, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: 'none' }, 0)
       })
     })
   }, { scope: root })
 
   return (
-    <div ref={root} className="overflow-x-clip pb-24 nav:pb-36">
-      <Seo title={`Courses | ${site.name}`} description="Spoken English, communication and one-to-one mentorship courses with Mohsin Khan, in Bhopal and online." path="/courses/" />
+    <div ref={root} className="overflow-x-clip">
+      <Seo title={`Courses | ${site.name}`} description="The Communication Mastery Program, one-to-one consultation, career guidance and content creation guidance with Mohsin Bin Javed. In Bhopal and online." path="/courses/" />
 
-      <header className="wrap pb-14 pt-12 nav:pb-20 nav:pt-20">
-        <h1 className="section-title max-w-[12ch] nav:text-[clamp(4rem,7.4vw,7rem)]!">Which one sounds like you?</h1>
-        <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink-soft">Find the sentence closest to your own. The course beside it is the place to start.</p>
-        <p className="mt-2 font-semibold text-sky-deep">{batch}</p>
+      <header className="courses-head wrap grid justify-items-center pb-12 pt-12 text-center nav:pb-16 nav:pt-16">
+        <p className="rounded-full bg-sun px-4 py-1.5 text-sm font-bold uppercase tracking-[0.12em]">Courses</p>
+        <h1 className="mt-5 max-w-[20ch] text-[clamp(2.2rem,4.6vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
+          Learn to speak, live and grow with Mohsin sir
+        </h1>
+        <p className="mt-4 text-lg font-semibold text-sky-deep">{batch}</p>
       </header>
 
-      <div className="wrap grid gap-16 nav:gap-24">
-        {courses.map((course) => {
-          const action = buyAction(course)
-          return (
-            <article key={course.id} className="match grid gap-9 nav:grid-cols-[1fr_1.35fr] nav:items-start nav:gap-10">
-              <p className="need">“{course.need}”</p>
-              <div className={`reply ${COVER[course.cover]}`}>
-                <h2 className="max-w-[18ch] text-3xl font-extrabold leading-tight tracking-tight nav:text-5xl">
-                  <Link to={`/courses/${course.id}`} className="hover:underline">{course.name}</Link>
-                </h2>
-                <p className="mt-4 max-w-[50ch] text-lg leading-relaxed">{course.summary}</p>
-                <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
-                  {feeFacts(course).map(([label, value]) => (
-                    <div key={label}><dt>{label}</dt><dd className="text-xl font-bold">{value}</dd></div>
-                  ))}
-                </dl>
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <a href={action.href} target="_blank" rel="noreferrer" className={`btn ${COVER_BUTTON[course.cover]}`}>
-                    {action.label}<span className="sr-only">: {course.name}</span>
-                  </a>
-                  <Link to={`/courses/${course.id}`} className="btn underline underline-offset-4">
-                    See details<span className="sr-only">: {course.name}</span>
-                  </Link>
-                </div>
-              </div>
-            </article>
-          )
-        })}
-      </div>
+      <section aria-label="Courses and guidance" className="wrap grid gap-6 pb-24 nav:grid-cols-2 nav:gap-8 nav:pb-32">
+        {cards.map((card) => <Card key={card.id} card={card} onPlay={setPlaying} />)}
+      </section>
 
-      <div className="wrap mt-20 nav:mt-32">
-        <div className="flex flex-wrap items-center justify-between gap-6 border-t-2 border-ink pt-8">
-          <p className="max-w-[34ch] text-2xl font-bold leading-snug">Not sure which one fits? Tell us how you speak today.</p>
-          <a href={whatsappLink('Hello, please help me choose the right course.')} target="_blank" rel="noreferrer" className="btn btn-line">Help me choose</a>
+      <section aria-labelledby="compare-title" className="bg-mist py-24 nav:py-32">
+        <div className="wrap">
+          <div className="grid justify-items-center text-center">
+            <p className="rounded-full bg-paper px-4 py-1.5 text-sm font-bold uppercase tracking-[0.12em]">Comparison</p>
+            <h2 id="compare-title" className="section-title mt-5 max-w-[16ch]">What makes it different</h2>
+          </div>
+          <div className="mt-12 grid grid-cols-2 gap-3 text-sm font-bold uppercase tracking-[0.1em] nav:mt-16 nav:gap-6">
+            <p className="text-sky-deep">With Mohsin sir</p>
+            <p className="text-ink-soft">Usual English classes</p>
+          </div>
+          <ul className="mt-4 grid gap-3 nav:gap-4">
+            {compare.map(([ours, others]) => (
+              <li key={ours} className="compare-row grid grid-cols-2 gap-3 nav:gap-6">
+                <p className="compare-cell bg-ink text-paper"><span className="compare-mark bg-sun text-ink" aria-hidden="true">✓</span><span className="sr-only">With Mohsin sir: </span>{ours}</p>
+                <p className="compare-cell bg-paper text-ink-soft"><span className="compare-mark bg-mist" aria-hidden="true">✕</span><span className="sr-only">Usual classes: </span>{others}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
+      </section>
+
+      <Questions />
+
+      <section className="bg-ink py-20 text-paper nav:py-28">
+        <div className="wrap grid justify-items-center gap-8 text-center">
+          <h2 className="section-title max-w-[18ch]">Start changing your life today.</h2>
+          <div className="flex flex-wrap justify-center gap-3">
+            {course.buyLink && <a href={course.buyLink} target="_blank" rel="noreferrer" className="btn btn-sun">Join the course for {course.price}</a>}
+            <a href={whatsappLink('Hello, please help me choose the right course.')} target="_blank" rel="noreferrer" className="btn bg-paper/15 hover:bg-paper hover:text-ink">Help me choose</a>
+          </div>
+        </div>
+      </section>
+
+      {playing && <VideoPlayer video={playing} onClose={() => setPlaying(null)} />}
     </div>
   )
 }

@@ -3,13 +3,13 @@ import { gsap, useGSAP } from '../lib/gsap.js'
 import { waveY } from '../lib/voiceWave.js'
 import { site } from '../config/site.js'
 
-// Everything here comes from what Mohsin Khan has said publicly in his own videos
+// Everything here comes from what Mohsin Bin Javed has said publicly in his own videos
 const CHAPTERS = [
   { title: 'No direction', text: 'He has spoken about a time when he did not know where life was going, money was short and people let him down.' },
   { title: '15 to 16 rented homes', text: 'That is how many times he remembers moving. He says every home taught him something.' },
   { title: 'One thing he kept', text: 'He did not give up consistency. He changed his surroundings, started learning and kept going.' },
   { title: 'Teaching others', text: `He turned what he learned into teaching, and has now trained ${site.trained}.` },
-  { title: 'His own academy', text: 'In October 2026 he opened Mohsin Khan Academy near Moti Masjid, Bhopal.' },
+  { title: 'His own academy', text: 'In October 2026 he opened his own academy near Moti Masjid, Bhopal.' },
 ]
 
 // The home page wave turned upright: broken at the top, smooth at the bottom. 0 = top, 1 = bottom.

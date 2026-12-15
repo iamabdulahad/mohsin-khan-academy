@@ -1,6 +1,6 @@
 // All academy details live here. Change them once and the whole site updates.
 export const site = {
-  name: 'Mohsin Khan Academy',
+  name: 'Mohsin Bin Javed',
   // PLACEHOLDER: the website's own address without a slash at the end, e.g. 'https://mohsinkhanacademy.com'.
   // It is needed for the sitemap and for the picture shown when a link is shared.
   url: null,
@@ -9,9 +9,16 @@ export const site = {
   logo: null,
   // TEMPORARY: cut out from his YouTube thumbnail. Replace the file with an original photo
   // (transparent background, at least 1400 px tall) and update the size here.
-  photo: { src: '/photos/mohsin-khan.webp', width: 657, height: 694, alt: 'Mohsin Khan, founder of Mohsin Khan Academy' },
-  // People Mohsin Khan has trained himself, from his Instagram profile (confirmed 14 December 2026)
+  photo: { src: '/photos/mohsin-khan.webp', width: 657, height: 694, alt: 'Mohsin Bin Javed' },
+  // People Mohsin Bin Javed has trained himself, from his Instagram profile (confirmed 14 December 2026)
   trained: '5000+ students and professionals',
+  // One-to-one consultation (mentorship call). Booking link from his Linktree, checked 15 December 2026.
+  // PLACEHOLDER: write the price and length once confirmed, e.g. price: '₹999', length: '45 minutes'
+  consultation: {
+    bookLink: 'https://superprofile.bio/bookings/mohsinbinjaved?sessionId=6a5693212c24760013fb1b53',
+    price: null,
+    length: null,
+  },
   phone: '+91 91095 65399',
   phoneLink: 'tel:+919109565399',
   whatsapp: '919109565399',
@@ -29,8 +36,9 @@ export const site = {
 
 export const nav = [
   { to: '/courses', label: 'Courses' },
+  { to: '/consultation', label: 'Consultation' },
   { to: '/reviews', label: 'Reviews' },
-  { to: '/gallery', label: 'Gallery' },
+  { to: '/videos', label: 'Videos' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]

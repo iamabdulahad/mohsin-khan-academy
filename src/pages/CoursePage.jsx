@@ -51,10 +51,10 @@ function Course({ course }) {
       }} />
 
       <header className={COVER[cover]}>
-        <div className="wrap pb-14 pt-6 nav:pb-20 nav:pt-10">
+        <div className="wrap pb-12 pt-5 nav:pb-14 nav:pt-6">
           <Link to="/courses" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">All courses</Link>
-          <h1 className="section-title mt-6 max-w-[16ch] nav:text-[clamp(3.5rem,6.6vw,6.5rem)]!">{name}</h1>
-          <div className="mt-8 grid gap-10 nav:grid-cols-[1.2fr_1fr] nav:items-end nav:gap-16">
+          <h1 className="section-title mt-4 max-w-[20ch] nav:text-[clamp(2.75rem,min(4.6vw,8svh),4.5rem)]!">{name}</h1>
+          <div className="mt-6 grid gap-8 nav:grid-cols-[1.2fr_1fr] nav:items-end nav:gap-16">
             <div>
               <p className="max-w-[46ch] text-xl leading-relaxed">{summary}</p>
               <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
@@ -106,7 +106,7 @@ function Course({ course }) {
         </div>
       </section>
 
-      <section className="bg-paper py-20 nav:py-28">
+      {courses.length > 1 && <section className="bg-paper py-20 nav:py-28">
         <div className="wrap">
           <h2 className="text-3xl font-extrabold tracking-tight nav:text-4xl">Other courses</h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
@@ -118,7 +118,7 @@ function Course({ course }) {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       <div className="buy-bar" data-on={barOn}>
         <span className="leading-tight"><b className="block text-lg">{price ?? 'Ask for the fee'}</b>{mode}</span>

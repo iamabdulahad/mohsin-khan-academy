@@ -2,7 +2,9 @@ import Seo, { Facts } from '../components/Seo.jsx'
 import { site } from '../config/site.js'
 import Hero from '../components/Hero.jsx'
 import TeachersPen from '../components/TeachersPen.jsx'
-import VoiceLevels from '../components/VoiceLevels.jsx'
+import LifeAreas from '../components/LifeAreas.jsx'
+import BeyondEnglish from '../components/BeyondEnglish.jsx'
+import ConsultBand from '../components/ConsultBand.jsx'
 import CourseNotebooks from '../components/CourseNotebooks.jsx'
 import ClassVideo from '../components/ClassVideo.jsx'
 import FounderStory from '../components/FounderStory.jsx'
@@ -15,19 +17,21 @@ const ACADEMY = {
   telephone: site.phone,
   email: site.email,
   address: { '@type': 'PostalAddress', streetAddress: 'Near Chahak Hospital, Moti Masjid', addressLocality: 'Bhopal', addressRegion: 'Madhya Pradesh', addressCountry: 'IN' },
-  founder: { '@type': 'Person', name: 'Mohsin Khan' },
+  founder: { '@type': 'Person', name: 'Mohsin Bin Javed' },
   sameAs: site.social.map(({ href }) => href),
 }
 
 export default function Home() {
   return (
     <>
-      <Seo title="Mohsin Khan Academy | Spoken English and Communication, Bhopal" description="Learn to speak English with confidence at Mohsin Khan Academy. Spoken English, communication and personality development, in Bhopal and online." path="/" />
+      <Seo title="Mohsin Bin Javed | Communication, Personal Growth and Career, Bhopal" description="Mohsin Bin Javed helps you speak with confidence, find your career direction, start creating content and live with discipline. Courses and one-to-one guidance, in Bhopal and online." path="/" />
       <Facts data={ACADEMY} />
       <Hero />
+      <LifeAreas />
+      <BeyondEnglish />
       <TeachersPen />
-      <VoiceLevels />
       <CourseNotebooks />
+      <ConsultBand />
       <ClassVideo />
       <FounderStory />
       <Questions />

@@ -20,7 +20,7 @@ export default function Footer() {
   return (
     <footer ref={root} className="bg-ink text-paper">
       <div className="wrap pt-16 nav:pt-24">
-        <p className="max-w-[14ch] text-5xl font-extrabold leading-none tracking-tight nav:text-7xl">Say your first sentence today.</p>
+        <p className="max-w-[14ch] text-5xl font-extrabold leading-none tracking-tight nav:text-7xl">Start changing your life today.</p>
         <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn btn-sun mt-8 hover:bg-paper! hover:text-ink!">Message us on WhatsApp</a>
       </div>
 

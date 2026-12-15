@@ -4,6 +4,7 @@ import { courses } from '../config/courses.js'
 import { whatsappLink } from '../config/site.js'
 
 const UNSURE = 'unsure'
+const CONSULT = 'consultation'
 const PLACES = [
   { id: 'bhopal', label: 'In Bhopal', text: 'I would like to come to the academy in Bhopal.' },
   { id: 'online', label: 'Online', text: 'I would like to learn online.' },
@@ -28,7 +29,9 @@ export default function MessageWriter() {
   const chosen = courses.find((item) => item.id === course)
   const message = [
     name.trim() ? `Hello, my name is ${name.trim()}.` : 'Hello,',
-    chosen ? `I am interested in ${chosen.name}.` : 'please help me choose the right course.',
+    chosen ? `I am interested in ${chosen.name}.`
+      : course === CONSULT ? 'I would like a one-to-one consultation with Mohsin sir.'
+        : 'please help me choose the right course.',
     PLACES.find((item) => item.id === place).text,
     'Please send me the details.',
   ].join(' ')
@@ -45,9 +48,10 @@ export default function MessageWriter() {
     <div ref={root} className="grid gap-12 nav:grid-cols-[1.15fr_1fr] nav:items-start nav:gap-16">
       <div className="grid gap-9">
         <fieldset>
-          <legend className="mb-3 text-xl font-bold">Which course?</legend>
+          <legend className="mb-3 text-xl font-bold">What are you interested in?</legend>
           <div className="flex flex-wrap gap-3">
             {courses.map(({ id, name: label }) => <Choice key={id} name="course" value={id} label={label} checked={course === id} onChange={setCourse} />)}
+            <Choice name="course" value={CONSULT} label="One-to-one consultation" checked={course === CONSULT} onChange={setCourse} />
             <Choice name="course" value={UNSURE} label="I am not sure yet" checked={course === UNSURE} onChange={setCourse} />
           </div>
         </fieldset>

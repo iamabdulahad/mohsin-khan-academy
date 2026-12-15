@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lockScroll } from '../lib/smooth.js'
 import { gsap, useGSAP } from '../lib/gsap.js'
 import { COVER } from '../lib/covers.js'
 import { findCourse } from '../config/courses.js'
@@ -6,8 +7,35 @@ import { findCourse } from '../config/courses.js'
 const COLOURS = ['sky', 'sun', 'ink']
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+// Instagram reels play inside Instagram's own player, in a dialog over the page
+function InstagramPlayer({ code, onClose }) {
+  const dialog = useRef(null)
+  useLayoutEffect(() => {
+    const box = dialog.current
+    box.showModal()
+    lockScroll(true)
+    return () => { lockScroll(false); box.close() }
+  }, [])
+
+  return (
+    <dialog ref={dialog} aria-label="Student review" onClose={() => { if (!dialog.current?.open) onClose() }} className="reel-player" data-lenis-prevent>
+      <div className="flex w-full items-center justify-between gap-4">
+        <a href={`https://www.instagram.com/reel/${code}/`} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4">Open on Instagram</a>
+        <button type="button" onClick={onClose} className="btn cursor-pointer bg-sun text-ink hover:bg-paper">Close</button>
+      </div>
+      <iframe
+        src={`https://www.instagram.com/reel/${code}/embed/`}
+        title="Student review on Instagram"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        className="reel-frame"
+      />
+    </dialog>
+  )
+}
+
 function Reel({ reel, index, active, near, playing, muted, onSelect, onMute, onBlocked, onEnd }) {
-  const { src, poster, name, course } = reel
+  const { src, instagram, poster, name, course } = reel
+  const real = Boolean(src || instagram)
   const video = useRef(null)
   const bar = useRef(null)
 
@@ -27,11 +55,12 @@ function Reel({ reel, index, active, near, playing, muted, onSelect, onMute, onB
     bar.current.style.transform = `scaleX(${el.duration ? el.currentTime / el.duration : 0})`
   }
 
-  const who = name ?? 'Student name'
-  const action = !active ? `Show review by ${who}` : `${playing ? 'Pause' : 'Play'} review by ${who}`
+  const who = name ?? (real ? 'Student review' : 'Student name')
+  const action = !active ? `Show ${who}` : src ? `${playing ? 'Pause' : 'Play'} ${who}` : `Watch ${who}`
 
   return (
-    <div className={`reel-card ${src ? 'bg-ink text-paper' : COVER[COLOURS[index % COLOURS.length]]}`}>
+    <div className={`reel-card ${real ? 'bg-ink text-paper' : COVER[COLOURS[index % COLOURS.length]]}`}>
+      {!src && instagram && poster && near && <img src={poster} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />}
       {src && near && (
         <video
           ref={video}
@@ -47,15 +76,15 @@ function Reel({ reel, index, active, near, playing, muted, onSelect, onMute, onB
       )}
 
       <button type="button" onClick={onSelect} aria-label={action} className="reel-tap">
-        {src && active && !playing && (
+        {(src ? !playing : instagram) && active && (
           <svg viewBox="0 0 12 14" width="44" height="52" aria-hidden="true"><path d="M0 0 12 7 0 14z" fill="#FFC933" /></svg>
         )}
       </button>
 
       <span className="reel-progress" aria-hidden="true"><span ref={bar} /></span>
 
-      <div className={`reel-text ${src ? 'reel-shade' : ''}`}>
-        {!src && <p>Placeholder</p>}
+      <div className={`reel-text ${real ? 'reel-shade' : ''}`}>
+        {!real && <p>Placeholder</p>}
         <p className="text-lg font-bold leading-tight">{who}</p>
         <p>{findCourse(course)?.name ?? 'Course name'}</p>
       </div>
@@ -76,6 +105,7 @@ export default function Reels({ reels }) {
   const [visible, setVisible] = useState(false)
   const [paused, setPaused] = useState(false)
   const [muted, setMuted] = useState(true)
+  const [instagram, setInstagram] = useState(null) // the reel open in the player
 
   const show = (index, smooth = true) => {
     const card = strip.current.children[index]
@@ -134,7 +164,11 @@ export default function Reels({ reels }) {
               near={near}
               playing={i === active && visible && !paused}
               muted={muted}
-              onSelect={() => { if (i === active) setPaused(!paused); else { show(i); if (!calm()) setPaused(false) } }}
+              onSelect={() => {
+                if (i !== active) { show(i); if (!calm()) setPaused(false) }
+                else if (!reel.src && reel.instagram) setInstagram(reel.instagram)
+                else setPaused(!paused)
+              }}
               onMute={() => setMuted(!muted)}
               onBlocked={() => (muted ? setPaused(true) : setMuted(true))}
               onEnd={() => (i < reels.length - 1 && !calm() ? show(i + 1) : setPaused(true))}
@@ -147,6 +181,7 @@ export default function Reels({ reels }) {
         <p className="min-w-16 text-center font-semibold">{active + 1} of {reels.length}</p>
         <button type="button" onClick={() => show(active + 1)} disabled={active === reels.length - 1} className="btn btn-line cursor-pointer disabled:pointer-events-none disabled:opacity-35">Next</button>
       </div>
+      {instagram && <InstagramPlayer code={instagram} onClose={() => setInstagram(null)} />}
     </section>
   )
 }

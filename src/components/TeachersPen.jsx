@@ -29,7 +29,8 @@ export default function TeachersPen() {
   return (
     <section ref={root} className="bg-ink py-24 text-paper nav:py-36">
       <div className="wrap">
-        <h2 className="section-title max-w-[16ch]">Wrong sentences are welcome here.</h2>
+        <p className="font-semibold text-sun">For English and communication</p>
+        <h2 className="section-title mt-3 max-w-[16ch]">Wrong sentences are welcome here.</h2>
         <p className="pen-speech mt-10 max-w-[30ch] nav:mt-14">
           {SPEECH.map((part, i) => (typeof part === 'string' ? part : (
             <span key={i} className="fix">

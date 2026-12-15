@@ -65,8 +65,11 @@ export default function CourseNotebooks() {
     <section ref={root} className="overflow-x-clip bg-mist py-24 nav:py-36">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="section-title max-w-[14ch]">Open a course and look inside.</h2>
-          <Link to="/courses" className="btn btn-line">See all courses</Link>
+          <div>
+            <p className="font-semibold text-sky-deep">The English and communication course</p>
+            <h2 className="section-title mt-3 max-w-[14ch]">Open the course and look inside.</h2>
+          </div>
+          <Link to="/courses" className="btn btn-line">Course and guidance</Link>
         </div>
         <div className="mt-12 grid gap-10 nav:mt-16 nav:gap-20">
           {courses.map((course) => <Notebook key={course.id} course={course} />)}

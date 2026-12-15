@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import Brand from './Brand.jsx'
+import { lockScroll } from '../lib/smooth.js'
 import { nav, site, whatsappLink } from '../config/site.js'
 
 function VoiceLink({ to, label }) {
@@ -36,11 +37,11 @@ export default function Header() {
     }
     const wide = window.matchMedia('(min-width: 56.25rem)')
     const onWide = () => { if (wide.matches) setOpen(false) }
-    document.body.style.overflow = 'hidden'
+    lockScroll(true)
     window.addEventListener('keydown', onKey)
     wide.addEventListener('change', onWide)
     return () => {
-      document.body.style.overflow = ''
+      lockScroll(false)
       window.removeEventListener('keydown', onKey)
       wide.removeEventListener('change', onWide)
     }
@@ -51,9 +52,9 @@ export default function Header() {
       <div className="wrap flex h-18 items-center justify-between gap-6">
         <Brand onClick={() => setOpen(false)} />
 
-        <nav aria-label="Main" className="hidden items-center gap-8 nav:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 nav:flex min-[72rem]:gap-8">
           {nav.map((item) => <VoiceLink key={item.to} {...item} />)}
-          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn btn-sun ml-2 min-h-11! py-2!">WhatsApp us</a>
+          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn btn-sun ml-2 min-h-11! py-2! max-[71.99rem]:hidden">WhatsApp us</a>
         </nav>
 
         <button
@@ -69,7 +70,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="fixed inset-x-0 bottom-0 top-18 flex flex-col overflow-y-auto bg-ink px-5 pb-8 pt-6 text-paper nav:hidden">
+        <nav id="mobile-menu" aria-label="Main" data-lenis-prevent className="fixed inset-x-0 bottom-0 top-18 flex flex-col overflow-y-auto bg-ink px-5 pb-8 pt-6 text-paper nav:hidden">
           {nav.map(({ to, label }) => (
             <NavLink key={to} to={to} onClick={() => setOpen(false)} className="py-2.5 text-4xl font-bold tracking-tight aria-[current=page]:text-sun">
               {label}

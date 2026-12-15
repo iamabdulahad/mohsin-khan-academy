@@ -23,7 +23,7 @@ export default function Video({ id, title, length, showTitle = true }) {
           />
         ) : (
           <button type="button" onClick={() => setPlaying(true)} aria-label={`Play video: ${title}`} className="group absolute inset-0 cursor-pointer">
-            <img src={`/videos/${id}.webp`} onError={usePictureFromYouTube} alt="" width="1280" height="720" loading="lazy" className="size-full object-cover" />
+            <img src={`/thumbs/${id}.webp`} onError={usePictureFromYouTube} alt="" width="1280" height="720" loading="lazy" className="size-full object-cover" />
             <span className="absolute bottom-3 left-3 flex min-h-11 items-center gap-2 rounded-lg bg-sun px-4 font-bold text-ink transition-colors group-hover:bg-paper">
               <svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M0 0 12 7 0 14z" fill="currentColor" /></svg>
               {length ? `Play, ${length}` : 'Play'}

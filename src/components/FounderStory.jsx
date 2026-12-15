@@ -33,8 +33,8 @@ export default function FounderStory() {
             </span>
           </h2>
           <div className="mt-8 grid max-w-[54ch] gap-4 text-lg leading-relaxed">
-            <p>Mohsin Khan has spoken openly about a time with no direction, money troubles and people who let him down.</p>
-            <p>He kept learning and kept showing up, and has now trained <b>{site.trained}</b>. In October 2026 he opened Mohsin Khan Academy in Bhopal, to help others find their voice and grow as people.</p>
+            <p>Mohsin Bin Javed has spoken openly about a time with no direction, money troubles and people who let him down.</p>
+            <p>He kept learning and kept showing up, and has now trained <b>{site.trained}</b>. In October 2026 he opened his own academy in Bhopal, to help others find their voice and grow as people.</p>
           </div>
           <Link to="/about" className="btn mt-8 bg-ink text-paper hover:bg-paper hover:text-ink">About the academy</Link>
         </div>

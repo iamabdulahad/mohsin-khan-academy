@@ -3,14 +3,15 @@ import { Link } from 'react-router-dom'
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap.js'
 import { clamp01, drawWave, settledAt } from '../lib/voiceWave.js'
 import { useBatchLine } from '../lib/useBatchLine.js'
-import { site, whatsappLink } from '../config/site.js'
+import { site } from '../config/site.js'
 
-const LINES = ['Speak English', 'without', 'hesitation.']
+const LINES = ['Speak better.', 'Live better.', 'Grow further.']
 
 const STEPS = [
-  { name: 'Listen', text: 'Hear how a real sentence sounds.', spoken: '“I… um… I am wanting to… say…”' },
-  { name: 'Memorize', text: 'Repeat it until it feels like yours.', spoken: '“I want to… say something.”' },
-  { name: 'Perform', text: 'Say it out loud, in front of people.', spoken: '“Let me tell you what I think.”' },
+  // His own three steps, from his story: change your surroundings, start learning, stay consistent
+  { name: 'Change', text: 'Change your surroundings.', spoken: '“I don’t know where my life is going.”' },
+  { name: 'Learn', text: 'Start learning something real.', spoken: '“I’m learning something new every day.”' },
+  { name: 'Keep going', text: 'Stay consistent, every day.', spoken: '“I know where I’m going.”' },
 ]
 
 // Each letter starts at its own light, uneven weight and ends bold and even
@@ -129,12 +130,9 @@ export default function Hero() {
     <section ref={root} className="hero overflow-hidden bg-paper">
       <div className="hero-top wrap pt-6 nav:pt-8">
         <h1 className="hero-title">
-          <span className="sr-only">Speak English without hesitation.</span>
+          <span className="sr-only">{LINES.join(' ')}</span>
           <span aria-hidden="true">
-            <span className="line block">{line(LINES[0])}</span>
-            <span className="line block sm:inline-block">{line(LINES[1])}</span>
-            <span className="hidden sm:inline"> </span>
-            <span className="line block sm:inline-block">{line(LINES[2])}</span>
+            {LINES.map((text) => <span key={text} className="line block">{line(text)}</span>)}
           </span>
         </h1>
       </div>
@@ -142,13 +140,13 @@ export default function Hero() {
       <div className="hero-intro wrap mt-6 grid gap-5 nav:gap-4">
         <div>
           <p className="max-w-[56ch] nav:max-w-[min(56ch,50vw)] text-lg leading-relaxed text-ink-soft">
-            Spoken English with Mohsin Khan, who has trained {site.trained}.<span className="max-sm:hidden"> In Bhopal and online.</span>
+            Mohsin Bin Javed helps you speak with confidence, live with discipline, create content and grow your career.<span className="max-sm:hidden"> He has trained {site.trained}.</span>
           </p>
           <p className="mt-2 font-semibold text-sky-deep">{batch}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link to="/courses" className="btn btn-sun">See courses</Link>
-          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn btn-line max-sm:hidden">Ask on WhatsApp</a>
+          <Link to="/consultation" className="btn btn-line max-sm:hidden">Book a consultation</Link>
         </div>
       </div>
 
