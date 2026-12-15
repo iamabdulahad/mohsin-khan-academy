@@ -62,7 +62,7 @@ const compare = [
 function Card({ card, onPlay }) {
   return (
     <article className="offer">
-      <button type="button" onClick={() => onPlay(card.video)} className="offer-thumb group" aria-label={`Play video: ${card.video.title}`}>
+      <button type="button" onClick={(event) => onPlay({ video: card.video, from: event.currentTarget })} className="offer-thumb group" aria-label={`Play video: ${card.video.title}`}>
         <img src={`/thumbs/${card.video.id}.webp`} alt="" width="1280" height="720" loading="lazy" />
         <span className="offer-play" aria-hidden="true">
           <svg viewBox="0 0 12 14" width="18" height="21"><path d="M0 0 12 7 0 14z" fill="currentColor" /></svg>
@@ -170,7 +170,7 @@ export default function Courses() {
         </div>
       </section>
 
-      {playing && <VideoPlayer video={playing} onClose={() => setPlaying(null)} />}
+      {playing && <VideoPlayer video={playing.video} from={playing.from} onClose={() => setPlaying(null)} />}
     </div>
   )
 }

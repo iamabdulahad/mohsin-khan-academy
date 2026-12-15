@@ -21,7 +21,7 @@ function Play() {
 function Wide({ video, onPlay }) {
   return (
     <li className="vcard">
-      <button type="button" onClick={() => onPlay(video)} className="group block w-full cursor-pointer text-left">
+      <button type="button" onClick={(event) => onPlay({ video, from: event.currentTarget.querySelector('.vthumb') })} className="group block w-full cursor-pointer text-left">
         <span className="vthumb aspect-video">
           <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
           <span className="vplay"><Play />{video.length}</span>
@@ -36,7 +36,7 @@ function Wide({ video, onPlay }) {
 function Tall({ video, onPlay }) {
   return (
     <li className="vcard vshort">
-      <button type="button" onClick={() => onPlay(video)} className="vthumb aspect-[9/16] w-full cursor-pointer text-left">
+      <button type="button" onClick={(event) => onPlay({ video, from: event.currentTarget })} className="vthumb aspect-[9/16] w-full cursor-pointer text-left">
         <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
         <span className="vshort-text"><Play /><span>{video.title}</span></span>
       </button>
@@ -145,7 +145,7 @@ export default function Videos() {
         </div>
       </div>
 
-      {playing && <VideoPlayer video={playing} onClose={() => setPlaying(null)} />}
+      {playing && <VideoPlayer video={playing.video} from={playing.from} onClose={() => setPlaying(null)} />}
     </div>
   )
 }

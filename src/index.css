@@ -159,6 +159,17 @@
 .site-header[data-away='true'] { transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) { .site-header, .chips { transition: none; } }
 
+/* Video player over the page (VideoPlayer.jsx). The frame grows out of the clicked picture. */
+.player { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 1.25rem clamp(1.25rem, 4vw, 4rem); background: transparent; color: var(--color-paper); overflow: hidden; }
+.player::backdrop { background: transparent; }
+.player[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1.25rem; }
+.player-shade { position: fixed; inset: 0; background: rgb(11 34 57 / 0.94); }
+.player-frame { position: relative; overflow: hidden; border-radius: 0.75rem; background: var(--color-ink); will-change: transform; }
+.player-frame > img, .player-frame > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player-frame > img { object-fit: cover; }
+.player-wide { width: min(100%, 72rem, (100svh - 9rem) * 16 / 9); aspect-ratio: 16 / 9; }
+.player-tall { width: min(100%, 28rem, (100svh - 9rem) * 9 / 16); aspect-ratio: 9 / 16; }
+
 /* Videos page: a row of topics under the header, wide videos in a grid, Shorts in a row that scrolls sideways */
 .chips { position: sticky; top: var(--head, 4.5rem); transition: top 0.3s ease-out; z-index: 30; background: var(--color-paper); padding-block: 0.75rem; border-bottom: 2px solid var(--color-mist); }
 .chips ul { position: relative; overflow-x: auto; scrollbar-width: none; }
@@ -173,10 +184,6 @@
 .vshort-text { position: absolute; inset: auto 0 0; display: grid; gap: 0.5rem; padding: 3.5rem 0.9rem 0.9rem; background: linear-gradient(transparent, rgb(11 34 57 / 0.92)); color: var(--color-paper); font-weight: 650; line-height: 1.3; }
 .vshort-text svg { color: var(--color-sun); }
 @media (hover: hover) { button:hover > .vthumb img, .vthumb:hover img { scale: 1.05; } }
-.player { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 1.25rem clamp(1.25rem, 4vw, 4rem); background: var(--color-ink); color: var(--color-paper); }
-.player[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1.25rem; }
-.player-wide { width: min(100%, 72rem, (100svh - 9rem) * 16 / 9); aspect-ratio: 16 / 9; border: 0; border-radius: 0.75rem; }
-.player-tall { width: min(100%, 28rem, (100svh - 9rem) * 9 / 16); height: auto; aspect-ratio: 9 / 16; border: 0; border-radius: 0.75rem; }
 
 /* About: the voice line runs down beside his story, broken at first and smooth at the end */
 .story { position: relative; }
