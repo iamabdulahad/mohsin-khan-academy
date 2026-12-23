@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import Brand from './Brand.jsx'
 import { lockScroll } from '../lib/smooth.js'
 import { ScrollTrigger } from '../lib/gsap.js'
-import { nav, site, whatsappLink } from '../config/site.js'
+import { nav, site } from '../config/site.js'
+import { program } from '../config/program.js'
 
 function VoiceLink({ to, label }) {
   return (
-    <NavLink to={to} className="voice-link">
+    <NavLink to={to} end={to === '/'} className="voice-link">
       {label}
       <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
         <path vectorEffect="non-scaling-stroke" d="M0 4 L6 1 L11 7 L17 2 L23 6 C32 0 40 0 50 4 S68 8 77 4 S92 1 100 4" />
@@ -43,9 +44,7 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Other bars that stick under the header (the Videos topics) move up with it
   const away = hidden && !open
-  useEffect(() => { document.documentElement.style.setProperty('--head', away ? '0rem' : '4.5rem') }, [away])
 
   useEffect(() => {
     if (!open) return undefined
@@ -76,9 +75,9 @@ export default function Header() {
       <div className="wrap flex h-18 items-center justify-between gap-6">
         <Brand onClick={() => setOpen(false)} />
 
-        <nav aria-label="Main" className="hidden items-center gap-6 nav:flex min-[72rem]:gap-8">
+        <nav aria-label="Main" className="hidden items-center gap-5 nav:flex min-[72rem]:gap-8">
           {nav.map((item) => <VoiceLink key={item.to} {...item} />)}
-          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn btn-sun ml-2 min-h-11! py-2! max-[71.99rem]:hidden">WhatsApp us</a>
+          <Link to={program.path} className="btn btn-sun ml-1 min-h-11! px-5! py-2!">Join program</Link>
         </nav>
 
         <button
@@ -96,12 +95,12 @@ export default function Header() {
       {open && (
         <nav id="mobile-menu" aria-label="Main" data-lenis-prevent className="fixed inset-x-0 bottom-0 top-18 flex flex-col overflow-y-auto bg-ink px-5 pb-8 pt-6 text-paper nav:hidden">
           {nav.map(({ to, label }) => (
-            <NavLink key={to} to={to} onClick={() => setOpen(false)} className="py-2.5 text-4xl font-bold tracking-tight aria-[current=page]:text-sun">
+            <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)} className="py-2.5 text-4xl font-bold tracking-tight aria-[current=page]:text-sun">
               {label}
             </NavLink>
           ))}
           <div className="mt-auto grid gap-3 pt-8">
-            <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn btn-sun">WhatsApp us</a>
+            <Link to={program.path} onClick={() => setOpen(false)} className="btn btn-sun">Join program</Link>
             <a href={site.phoneLink} className="btn">Call {site.phone}</a>
           </div>
         </nav>

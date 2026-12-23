@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { lockScroll } from '../lib/smooth.js'
 import { gsap, useGSAP } from '../lib/gsap.js'
 import { COVER } from '../lib/covers.js'
-import { findCourse } from '../config/courses.js'
+import { program } from '../config/program.js'
 
 const COLOURS = ['sky', 'sun', 'ink']
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -34,7 +34,7 @@ function InstagramPlayer({ code, onClose }) {
 }
 
 function Reel({ reel, index, active, near, playing, muted, onSelect, onMute, onBlocked, onEnd }) {
-  const { src, instagram, poster, name, course } = reel
+  const { src, instagram, poster, name } = reel
   const real = Boolean(src || instagram)
   const video = useRef(null)
   const bar = useRef(null)
@@ -86,7 +86,7 @@ function Reel({ reel, index, active, near, playing, muted, onSelect, onMute, onB
       <div className={`reel-text ${real ? 'reel-shade' : ''}`}>
         {!real && <p>Placeholder</p>}
         <p className="text-lg font-bold leading-tight">{who}</p>
-        <p>{findCourse(course)?.name ?? 'Course name'}</p>
+        <p>{program.name}</p>
       </div>
 
       {src && active && (

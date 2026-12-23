@@ -5,7 +5,31 @@ import Seo from '../components/Seo.jsx'
 import { site } from '../config/site.js'
 import { videos } from '../config/videos.js'
 import StoryLine from '../components/StoryLine.jsx'
+import Ripple from '../components/Ripple.jsx'
 import Video from '../components/Video.jsx'
+import { areas } from '../config/areas.js'
+import { program } from '../config/program.js'
+
+const FACTS = [
+  ['Work', 'Speaker, educator and mentor'],
+  ['Based in', 'Bhopal, teaching online'],
+  ['Academy', 'Opened in October 2026, near Moti Masjid'],
+  ['Program', program.name],
+]
+
+const NUMBERS = [
+  [site.livesChanged, 'lives changed'],
+  ['15 to 16', 'rented homes before his own academy'],
+  ['2 months', 'of live classes in his program'],
+]
+
+// What he gives his time to: the three areas, then how he works
+const WORK = [
+  ...areas,
+  { id: 'career', name: 'Career direction', text: 'Helping people choose a skill and a path when they feel stuck.' },
+  { id: 'belief', name: 'What he believes', text: 'Change your surroundings, start learning and stay consistent. The rest follows.' },
+  { id: 'community', name: 'Sharing in public', text: 'Regular videos on life, faith, family and work, free for anyone on YouTube and Instagram.' },
+]
 
 export default function About() {
   const root = useRef(null)
@@ -24,25 +48,62 @@ export default function About() {
 
   return (
     <div ref={root}>
-      <Seo title={`About | ${site.name}`} description={`The story of Mohsin Bin Javed, who has trained ${site.trained} and opened his own academy in Bhopal in 2026.`} path="/about/" />
+      <Seo title={`About | ${site.name}`} description={`The story of Mohsin Bin Javed, who has changed ${site.livesChanged} lives and opened his own academy in Bhopal in 2026.`} path="/about/" />
 
-      <header className="relative overflow-hidden bg-sky nav:grid nav:min-h-[36rem] nav:items-center">
-        <div className="wrap pb-10 pt-12 nav:py-24">
-          <div className="nav:max-w-[56%]">
-            <h1 className="section-title max-w-[13ch] nav:text-[clamp(3.5rem,6.4vw,6.25rem)]!">The house kept changing. The dream did not.</h1>
-            <p className="mt-6 max-w-[46ch] text-xl leading-relaxed">
-              Mohsin Bin Javed is a speaker, educator and mentor who teaches in Bhopal and online. This is how he got from no direction to a classroom of his own.
-            </p>
+      <header className="relative overflow-hidden bg-sky nav:grid nav:min-h-[min(38rem,calc(100svh-4.5rem))] nav:items-end">
+        <div className="wrap relative z-10 pb-8 pt-10 nav:pb-16">
+          <p className="font-semibold">About {site.name}</p>
+          <h1 className="section-title mt-4 max-w-[13ch] nav:max-w-[11ch]">A life spent changing lives.</h1>
+        </div>
+        {/* He stays against the right edge, because the photo is cut straight on that side */}
+        <div className="relative ml-auto w-[min(72vw,20rem)] nav:absolute nav:bottom-0 nav:right-0 nav:w-[min(38vw,33rem)]">
+          <Ripple />
+          <img {...site.photo} fetchPriority="high" className="relative block h-auto w-full" />
+        </div>
+      </header>
+
+      <section className="bg-paper py-20 nav:py-32">
+        <div className="wrap">
+          <h2 className="font-semibold text-sky-deep">The purpose</h2>
+          <p className="section-title mt-4 max-w-[20ch]">To help people live a better life than the one they were stuck in.</p>
+          <div className="mt-12 grid gap-10 nav:mt-16 nav:grid-cols-[1.2fr_1fr] nav:gap-20">
+            <div className="grid content-start gap-4 text-lg leading-relaxed text-ink-soft nav:text-xl nav:leading-relaxed">
+              <p>Mohsin Bin Javed is a speaker, educator and mentor from Bhopal who teaches online. He helps people communicate with confidence, manage their personal lives with Islamic values and start something of their own.</p>
+              <p>He teaches from experience. He has spoken openly about a time with no direction, money troubles and people who let him down, and about the consistency that brought him out of it.</p>
+            </div>
+            <dl>
+              {FACTS.map(([label, value]) => <div key={label} className="ruled"><dt className="text-ink-soft">{label}</dt><dd className="text-lg font-bold">{value}</dd></div>)}
+            </dl>
           </div>
         </div>
-        {/* Always against the right edge, because the photo is cut straight on that side */}
-        <img {...site.photo} alt="Mohsin Bin Javed" className="ml-auto block h-auto w-[min(76vw,22rem)] nav:absolute nav:bottom-0 nav:right-0 nav:w-[min(38vw,33rem)]" />
-      </header>
+      </section>
+
+      <section aria-label="In numbers" className="bg-sky py-16 nav:py-20">
+        <dl className="wrap grid gap-10 nav:grid-cols-3">
+          {NUMBERS.map(([value, label]) => (
+            <div key={label} className="flex flex-col-reverse justify-end"><dt className="mt-2 text-lg font-semibold">{label}</dt><dd className="text-6xl font-extrabold leading-none tracking-tight min-[72rem]:text-7xl">{value}</dd></div>
+          ))}
+        </dl>
+      </section>
 
       <section className="overflow-x-clip bg-paper py-24 nav:py-36">
         <div className="wrap">
-          <h2 className="sr-only">His story</h2>
+          <h2 className="mb-16 font-semibold text-sky-deep nav:mb-24">His story</h2>
           <StoryLine />
+        </div>
+      </section>
+
+      <section className="bg-ink py-20 text-paper nav:py-32">
+        <div className="wrap">
+          <h2 className="section-title max-w-[14ch]">Where he gives his time</h2>
+          <ul className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 nav:mt-16 nav:grid-cols-3 nav:gap-y-14">
+            {WORK.map(({ id, name, text }) => (
+              <li key={id}>
+                <h3 className="text-2xl font-extrabold tracking-tight nav:text-3xl">{name}</h3>
+                <p className="mt-3 max-w-[38ch] text-lg leading-relaxed text-paper/85">{text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -76,8 +137,8 @@ export default function About() {
         <div className="wrap flex flex-wrap items-center justify-between gap-8">
           <h2 className="max-w-[18ch] text-4xl font-extrabold leading-none tracking-tight nav:text-6xl">Start with him.</h2>
           <div className="flex flex-wrap gap-3">
-            <Link to="/courses" className="btn btn-sun">See courses</Link>
-            <Link to="/consultation" className="btn btn-line">Book a consultation</Link>
+            <Link to={program.path} className="btn btn-sun">Join program</Link>
+            <Link to="/meet" className="btn btn-line">Book a consultation</Link>
           </div>
         </div>
       </section>

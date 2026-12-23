@@ -5,7 +5,7 @@ import { clamp01, drawWave, settledAt } from '../lib/voiceWave.js'
 import { useBatchLine } from '../lib/useBatchLine.js'
 import { site } from '../config/site.js'
 
-const LINES = ['Speak better.', 'Live better.', 'Grow further.']
+const LINES = ['Transform', 'your whole', 'life.']
 
 const STEPS = [
   // His own three steps, from his story: change your surroundings, start learning, stay consistent
@@ -140,13 +140,12 @@ export default function Hero() {
       <div className="hero-intro wrap mt-6 grid gap-5 nav:gap-4">
         <div>
           <p className="max-w-[56ch] nav:max-w-[min(56ch,50vw)] text-lg leading-relaxed text-ink-soft">
-            Mohsin Bin Javed helps you speak with confidence, live with discipline, create content and grow your career.<span className="max-sm:hidden"> He has trained {site.trained}.</span>
+            Mohsin Bin Javed has changed <b className="text-ink">{site.livesChanged} lives</b>. He helps you communicate well, live with discipline and build something of your own.
           </p>
           <p className="mt-2 font-semibold text-sky-deep">{batch}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link to="/courses" className="btn btn-sun">See courses</Link>
-          <Link to="/consultation" className="btn btn-line max-sm:hidden">Book a consultation</Link>
+          <Link to="/meet" className="btn btn-sun">Book a consultation</Link>
         </div>
       </div>
 

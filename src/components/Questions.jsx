@@ -1,21 +1,26 @@
 import { Link } from 'react-router-dom'
+import { program } from '../config/program.js'
 import { whatsappLink } from '../config/site.js'
 
+const link = 'font-semibold text-ink underline underline-offset-4'
+
 const QUESTIONS = [
-  { q: 'Is it only about English?', a: 'No. English and communication are one part. Mohsin sir also helps with personal growth and discipline, content creation and career direction.' },
-  { q: 'How do I book a one-to-one call?', a: <>Go to the <Link to="/consultation" className="font-semibold text-ink underline underline-offset-4">Consultation</Link> page and press Book a call. You choose a time on the booking page.</> },
-  { q: 'Do I need good grammar before I join the course?', a: 'No. You learn by listening, repeating and speaking. Grammar improves along the way.' },
-  { q: 'Are classes online or in person?', a: 'Both. You can come to the academy in Bhopal or learn online from anywhere.' },
-  { q: 'How do I join the course?', a: 'The Communication Mastery Program can be paid for online, straight from this website. For one-to-one help with your career, content or personal life, book a consultation.' },
-  { q: 'Where is the academy?', a: 'Near Chahak Hospital, Moti Masjid, Bhopal.' },
+  { q: 'I feel confused about my life. Is this for me?', a: 'Yes. The program is made for people who feel stuck and want a clear direction. You start from where you are now.' },
+  { q: 'What will I work on?', a: 'Three things: how you communicate, how you manage your personal life with Islamic values, and how to understand and start a business, including content creation.' },
+  { q: 'How is this different from motivation?', a: 'Motivation fades after a few days. Here you get live classes and daily practice for two months, so you build habits instead of waiting for a good mood.' },
+  { q: 'Do I need any experience before I join?', a: 'No. You don’t need business knowledge, a following or confidence in speaking. You need to attend and practise.' },
+  { q: 'Are the classes live?', a: 'Yes. The classes are live for two hours every day. They are online, so you can join from anywhere.' },
+  { q: 'How do I join?', a: <>Open the <Link to={program.path} className={link}>program page</Link> and press Access this course. You pay {program.price} securely on Razorpay.</> },
+  { q: 'Can I talk to Mohsin sir personally?', a: <>Yes. Go to <Link to="/meet" className={link}>Meet</Link> and book a one-to-one consultation.</> },
 ]
 
 export default function Questions() {
   return (
-    <section className="bg-paper py-24 nav:py-36">
+    <section className="bg-paper py-20 nav:py-32">
       <div className="wrap grid gap-10 nav:grid-cols-[1fr_1.4fr] nav:gap-16">
         <div>
-          <h2 className="section-title max-w-[10ch]">Before you ask.</h2>
+          <h2 className="section-title max-w-[12ch]">From a confused life to a well-mannered life.</h2>
+          <p className="mt-5 max-w-[36ch] text-lg leading-relaxed text-ink-soft">The questions people ask before they begin.</p>
           <a href={whatsappLink('Hello, I have a question.')} target="_blank" rel="noreferrer" className="btn btn-line mt-8">Ask something else</a>
         </div>
         <div>

@@ -10,8 +10,8 @@ export const site = {
   // TEMPORARY: cut out from his YouTube thumbnail. Replace the file with an original photo
   // (transparent background, at least 1400 px tall) and update the size here.
   photo: { src: '/photos/mohsin-khan.webp', width: 657, height: 694, alt: 'Mohsin Bin Javed' },
-  // People Mohsin Bin Javed has trained himself, from his Instagram profile (confirmed 14 December 2026)
-  trained: '5000+ students and professionals',
+  // Lives Mohsin Bin Javed has changed (number and wording from the client, 23 December 2026)
+  livesChanged: '5000+',
   // One-to-one consultation (mentorship call). Booking link from his Linktree, checked 15 December 2026.
   // PLACEHOLDER: write the price and length once confirmed, e.g. price: '₹999', length: '45 minutes'
   consultation: {
@@ -35,18 +35,17 @@ export const site = {
 }
 
 export const nav = [
-  { to: '/courses', label: 'Courses' },
-  { to: '/consultation', label: 'Consultation' },
-  { to: '/reviews', label: 'Reviews' },
-  { to: '/videos', label: 'Videos' },
+  { to: '/', label: 'Home' },
+  { to: '/program', label: 'Program' },
+  { to: '/meet', label: 'Meet' },
   { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/testimonials', label: 'Testimonials' },
 ]
 
-export const whatsappLink = (message = 'Hello, I would like to know more about your courses.') =>
+export const whatsappLink = (message = 'Hello, I would like to know more about the program.') =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`
 
-export const ADMISSIONS_OPEN = 'Admissions open. Online and offline classes'
+export const ADMISSIONS_OPEN = 'Admissions open. Online classes'
 
 export function batchLine(now = new Date()) {
   const { start, label } = site.nextBatch

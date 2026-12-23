@@ -5,13 +5,13 @@ import { scrollToTop, startSmoothScroll } from './lib/smooth.js'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
-import Courses from './pages/Courses.jsx'
-import CoursePage from './pages/CoursePage.jsx'
-import Reviews from './pages/Reviews.jsx'
-import Videos from './pages/Videos.jsx'
+import Program from './pages/Program.jsx'
+import ProgramDetails from './pages/ProgramDetails.jsx'
+import Testimonials from './pages/Testimonials.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
-import Consultation from './pages/Consultation.jsx'
+import Meet from './pages/Meet.jsx'
+import { program } from './config/program.js'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
@@ -39,12 +39,10 @@ export default function App() {
       <main id="main" key={pathname}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/courses" element={<Courses />} />
-          <Route path="/courses/:id" element={<CoursePage />} />
-          <Route path="/consultation" element={<Consultation />} />
-          <Route path="/reviews" element={<Reviews />} />
-          <Route path="/videos" element={<Videos />} />
-          <Route path="/videos/:topic" element={<Videos />} />
+          <Route path="/program" element={<Program />} />
+          <Route path={program.path} element={<ProgramDetails />} />
+          <Route path="/meet" element={<Meet />} />
+          <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />

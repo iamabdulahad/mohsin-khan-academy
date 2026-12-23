@@ -41,7 +41,7 @@ export default function Footer() {
           <a href={`mailto:${site.email}`} className="break-all py-2 hover:text-sun">{site.email}</a>
         </address>
         <nav aria-label="Footer" className="grid content-start justify-items-start">
-          {nav.map(({ to, label }) => <Link key={to} to={to} className="py-2 hover:text-sun">{label}</Link>)}
+          {[...nav, { to: '/contact', label: 'Contact' }].map(({ to, label }) => <Link key={to} to={to} className="py-2 hover:text-sun">{label}</Link>)}
         </nav>
         <div className="grid content-start justify-items-start">
           {site.social.map(({ label, href }) => (

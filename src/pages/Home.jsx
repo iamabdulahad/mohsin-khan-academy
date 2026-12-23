@@ -1,13 +1,11 @@
 import Seo, { Facts } from '../components/Seo.jsx'
 import { site } from '../config/site.js'
 import Hero from '../components/Hero.jsx'
-import TeachersPen from '../components/TeachersPen.jsx'
+import AboutHim from '../components/AboutHim.jsx'
 import LifeAreas from '../components/LifeAreas.jsx'
-import BeyondEnglish from '../components/BeyondEnglish.jsx'
-import ConsultBand from '../components/ConsultBand.jsx'
-import CourseNotebooks from '../components/CourseNotebooks.jsx'
-import ClassVideo from '../components/ClassVideo.jsx'
-import FounderStory from '../components/FounderStory.jsx'
+import ProgramCard from '../components/ProgramCard.jsx'
+import StudentReels from '../components/StudentReels.jsx'
+import MeetBand from '../components/MeetBand.jsx'
 import Questions from '../components/Questions.jsx'
 
 const ACADEMY = {
@@ -24,16 +22,14 @@ const ACADEMY = {
 export default function Home() {
   return (
     <>
-      <Seo title="Mohsin Bin Javed | Communication, Personal Growth and Career, Bhopal" description="Mohsin Bin Javed helps you speak with confidence, find your career direction, start creating content and live with discipline. Courses and one-to-one guidance, in Bhopal and online." path="/" />
+      <Seo title="Mohsin Bin Javed | Transform your whole life" description={`Mohsin Bin Javed has changed ${site.livesChanged} lives. A two-month live program for your communication, personal life and business, and one-to-one consultation. Join online from anywhere.`} path="/" />
       <Facts data={ACADEMY} />
       <Hero />
+      <AboutHim />
       <LifeAreas />
-      <BeyondEnglish />
-      <TeachersPen />
-      <CourseNotebooks />
-      <ConsultBand />
-      <ClassVideo />
-      <FounderStory />
+      <section aria-label="The program" className="bg-paper py-20 nav:py-32"><div className="wrap"><ProgramCard /></div></section>
+      <StudentReels />
+      <MeetBand />
       <Questions />
     </>
   )

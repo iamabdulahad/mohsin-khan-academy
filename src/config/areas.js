@@ -1,9 +1,6 @@
-import { videos } from './videos.js'
-
-// The four parts of life Mohsin Bin Javed works on. Used on the Home and Consultation pages.
+// The three parts of life Mohsin Bin Javed works on. Used on the Home, Meet and About pages.
 export const areas = [
-  { id: 'speak', name: 'Speak with confidence', text: 'English and communication, practised out loud until it feels natural.', video: videos.fluency },
-  { id: 'live', name: 'Live with discipline', text: 'Habits, surroundings and the way you think, so each day moves you forward.', video: videos.surroundings },
-  { id: 'create', name: 'Create content', text: 'What to make, how to start and how to keep going, so you can share what you know.', video: videos.content },
-  { id: 'grow', name: 'Career guidance', text: 'Which direction, which skill, job or business, and the next simple step.', video: videos.client },
+  { id: 'communication', name: 'Communication', text: 'Say what you mean, clearly and with good manners, in any room you walk into.' },
+  { id: 'life', name: 'Personal life', text: 'Build discipline, better habits and stronger relationships, guided by Islamic values.' },
+  { id: 'business', name: 'Business and content', text: 'Understand how business works, start one online and create content that helps it grow.' },
 ]

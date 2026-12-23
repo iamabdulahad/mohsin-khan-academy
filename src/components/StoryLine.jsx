@@ -8,7 +8,7 @@ const CHAPTERS = [
   { title: 'No direction', text: 'He has spoken about a time when he did not know where life was going, money was short and people let him down.' },
   { title: '15 to 16 rented homes', text: 'That is how many times he remembers moving. He says every home taught him something.' },
   { title: 'One thing he kept', text: 'He did not give up consistency. He changed his surroundings, started learning and kept going.' },
-  { title: 'Teaching others', text: `He turned what he learned into teaching, and has now trained ${site.trained}.` },
+  { title: 'Teaching others', text: `He turned what he learned into teaching, and has now changed ${site.livesChanged} lives.` },
   { title: 'His own academy', text: 'In October 2026 he opened his own academy near Moti Masjid, Bhopal.' },
 ]
 

@@ -3,6 +3,14 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/courses", "destination": "/program", "permanent": true },
+    { "source": "/courses/:id", "destination": "/program/communication-mastery", "permanent": true },
+    { "source": "/consultation", "destination": "/meet", "permanent": true },
+    { "source": "/reviews", "destination": "/testimonials", "permanent": true },
+    { "source": "/videos", "destination": "/testimonials", "permanent": false },
+    { "source": "/videos/:topic", "destination": "/testimonials", "permanent": false }
+  ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
     { "source": "/(.*)\\.(webp|jpg|png|svg|mp4)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }

@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../lib/gsap.js'
 import { areas } from '../config/areas.js'
-import Video from './Video.jsx'
 
 export default function LifeAreas() {
   const root = useRef(null)
@@ -10,7 +9,7 @@ export default function LifeAreas() {
     const mm = gsap.matchMedia()
     mm.add({ wide: '(min-width: 56.25rem) and (prefers-reduced-motion: no-preference)', small: '(max-width: 56.24rem) and (prefers-reduced-motion: no-preference)' }, ({ conditions }) => {
       if (conditions.wide) {
-        // The four areas start level, then rise into steps: each one lifts you a little higher
+        // The three areas start level, then rise into steps: each one lifts you a little higher
         gsap.fromTo('.areas', { '--rise': 0 }, {
           '--rise': 1,
           ease: 'none',
@@ -28,20 +27,15 @@ export default function LifeAreas() {
   }, { scope: root })
 
   return (
-    <section ref={root} className="bg-paper py-24 nav:py-36">
+    <section ref={root} className="bg-mist py-20 nav:py-32">
       <div className="wrap">
-        <h2 className="section-title max-w-[13ch]">Change more than your English.</h2>
-        <p className="mt-5 max-w-[54ch] text-lg leading-relaxed text-ink-soft">
-          Mohsin sir’s focus is changing lives. Language is one part of it. These are the four things he helps with.
-        </p>
+        <h2 className="section-title max-w-[14ch]">Three parts of life, changed together.</h2>
         <ol className="areas mt-12 nav:mt-6">
-          {areas.map(({ id, name, text, video }, i) => (
+          {areas.map(({ id, name, text }, i) => (
             <li key={id} className="area" style={{ '--i': i }}>
               <span className="area-bar" aria-hidden="true" />
-              <p className="mt-5 font-semibold text-sky-deep">0{i + 1}</p>
-              <h3 className="mt-1 text-2xl font-extrabold leading-tight tracking-tight min-[72rem]:text-3xl">{name}</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">{text}</p>
-              <div className="mt-5"><Video {...video} /></div>
+              <h3 className="mt-6 text-3xl font-extrabold leading-tight tracking-tight min-[72rem]:text-4xl">{name}</h3>
+              <p className="mt-3 max-w-[38ch] text-lg leading-relaxed text-ink-soft">{text}</p>
             </li>
           ))}
         </ol>

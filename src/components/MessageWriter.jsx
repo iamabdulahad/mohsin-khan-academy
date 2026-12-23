@@ -1,14 +1,11 @@
 import { useRef, useState } from 'react'
 import { gsap, useGSAP } from '../lib/gsap.js'
-import { courses } from '../config/courses.js'
+import { program } from '../config/program.js'
 import { whatsappLink } from '../config/site.js'
 
+const PROGRAM = 'program'
+const MEET = 'meet'
 const UNSURE = 'unsure'
-const CONSULT = 'consultation'
-const PLACES = [
-  { id: 'bhopal', label: 'In Bhopal', text: 'I would like to come to the academy in Bhopal.' },
-  { id: 'online', label: 'Online', text: 'I would like to learn online.' },
-]
 
 function Choice({ name, value, label, checked, onChange }) {
   return (
@@ -22,17 +19,14 @@ function Choice({ name, value, label, checked, onChange }) {
 // Writes the WhatsApp message from a few answers. Nothing is stored or sent from this page.
 export default function MessageWriter() {
   const root = useRef(null)
-  const [course, setCourse] = useState(UNSURE)
-  const [place, setPlace] = useState('bhopal')
+  const [topic, setTopic] = useState(UNSURE)
   const [name, setName] = useState('')
 
-  const chosen = courses.find((item) => item.id === course)
   const message = [
     name.trim() ? `Hello, my name is ${name.trim()}.` : 'Hello,',
-    chosen ? `I am interested in ${chosen.name}.`
-      : course === CONSULT ? 'I would like a one-to-one consultation with Mohsin sir.'
-        : 'please help me choose the right course.',
-    PLACES.find((item) => item.id === place).text,
+    topic === PROGRAM ? `I want to join the ${program.name}.`
+      : topic === MEET ? 'I would like a one-to-one meeting with Mohsin sir.'
+        : 'I want to change my life and need help choosing where to start.',
     'Please send me the details.',
   ].join(' ')
 
@@ -42,7 +36,7 @@ export default function MessageWriter() {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.fromTo('.chat-bubble', { scale: 0.94 }, { scale: 1, duration: 0.45, ease: 'back.out(2.2)' })
     })
-  }, { scope: root, dependencies: [course, place], revertOnUpdate: true })
+  }, { scope: root, dependencies: [topic], revertOnUpdate: true })
 
   return (
     <div ref={root} className="grid gap-12 nav:grid-cols-[1.15fr_1fr] nav:items-start nav:gap-16">
@@ -50,15 +44,9 @@ export default function MessageWriter() {
         <fieldset>
           <legend className="mb-3 text-xl font-bold">What are you interested in?</legend>
           <div className="flex flex-wrap gap-3">
-            {courses.map(({ id, name: label }) => <Choice key={id} name="course" value={id} label={label} checked={course === id} onChange={setCourse} />)}
-            <Choice name="course" value={CONSULT} label="One-to-one consultation" checked={course === CONSULT} onChange={setCourse} />
-            <Choice name="course" value={UNSURE} label="I am not sure yet" checked={course === UNSURE} onChange={setCourse} />
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend className="mb-3 text-xl font-bold">Where would you like to learn?</legend>
-          <div className="flex flex-wrap gap-3">
-            {PLACES.map(({ id, label }) => <Choice key={id} name="place" value={id} label={label} checked={place === id} onChange={setPlace} />)}
+            <Choice name="topic" value={PROGRAM} label={program.name} checked={topic === PROGRAM} onChange={setTopic} />
+            <Choice name="topic" value={MEET} label="One-to-one meeting" checked={topic === MEET} onChange={setTopic} />
+            <Choice name="topic" value={UNSURE} label="I am not sure yet" checked={topic === UNSURE} onChange={setTopic} />
           </div>
         </fieldset>
         <div>
