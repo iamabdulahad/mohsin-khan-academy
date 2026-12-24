@@ -5,7 +5,7 @@ import AboutHim from '../components/AboutHim.jsx'
 import LifeAreas from '../components/LifeAreas.jsx'
 import ProgramCard from '../components/ProgramCard.jsx'
 import StudentReels from '../components/StudentReels.jsx'
-import MeetBand from '../components/MeetBand.jsx'
+import Ways from '../components/Ways.jsx'
 import Questions from '../components/Questions.jsx'
 
 const ACADEMY = {
@@ -22,14 +22,14 @@ const ACADEMY = {
 export default function Home() {
   return (
     <>
-      <Seo title="Mohsin Bin Javed | Transform your whole life" description={`Mohsin Bin Javed has changed ${site.livesChanged} lives. A two-month live program for your communication, personal life and business, and one-to-one consultation. Join online from anywhere.`} path="/" />
+      <Seo title="Mohsin Bin Javed | Transform your whole life" description={`Mohsin Bin Javed has changed ${site.livesChanged} lives. A two-month live program for your communication, personal life and business, and one-to-one consultation. Join online or in person.`} path="/" />
       <Facts data={ACADEMY} />
       <Hero />
       <AboutHim />
       <LifeAreas />
       <section aria-label="The program" className="bg-paper py-20 nav:py-32"><div className="wrap"><ProgramCard /></div></section>
       <StudentReels />
-      <MeetBand />
+      <Ways />
       <Questions />
     </>
   )

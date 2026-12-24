@@ -15,6 +15,12 @@ Phone, email, address, social links and the next batch are all in `src/config/si
 ## Change the program
 The price, payment link, reasons to join, before and after lists and terms are in `src/config/program.js`. The questions are in `src/components/Questions.jsx`.
 
+## Change the batches
+Write each batch in `batches` in `src/config/program.js`, and the line shown at the top of Home, Program and Contact in `nextBatch` in `src/config/site.js`. That line goes away by itself after the start date.
+
+## Change the "ways to connect" section
+The four moving cards on Home are in `src/config/ways.js`. Paste a short Cloudinary video in `clip` and it plays instead of the picture.
+
 ## Change his photo
 Replace the file and its size in `photo` in `src/config/site.js`. Every page uses it.
 

@@ -12,7 +12,7 @@ import { program } from '../config/program.js'
 
 const FACTS = [
   ['Work', 'Speaker, educator and mentor'],
-  ['Based in', 'Bhopal, teaching online'],
+  ['Based in', 'Bhopal, teaching online and in person'],
   ['Academy', 'Opened in October 2026, near Moti Masjid'],
   ['Program', program.name],
 ]
@@ -68,7 +68,7 @@ export default function About() {
           <p className="section-title mt-4 max-w-[20ch]">To help people live a better life than the one they were stuck in.</p>
           <div className="mt-12 grid gap-10 nav:mt-16 nav:grid-cols-[1.2fr_1fr] nav:gap-20">
             <div className="grid content-start gap-4 text-lg leading-relaxed text-ink-soft nav:text-xl nav:leading-relaxed">
-              <p>Mohsin Bin Javed is a speaker, educator and mentor from Bhopal who teaches online. He helps people communicate with confidence, manage their personal lives with Islamic values and start something of their own.</p>
+              <p>Mohsin Bin Javed is a speaker, educator and mentor from Bhopal who teaches online and in person. He helps people communicate with confidence, manage their personal lives with Islamic values and start something of their own.</p>
               <p>He teaches from experience. He has spoken openly about a time with no direction, money troubles and people who let him down, and about the consistency that brought him out of it.</p>
             </div>
             <dl>

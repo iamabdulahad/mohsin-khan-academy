@@ -9,7 +9,13 @@ export const program = {
   price: '₹3,999',
   payLink: 'https://pages.razorpay.com/mohsinjvd',
   payNote: 'Paid securely on Razorpay. Payments are non-refundable.',
-  facts: [['Length', '2 months'], ['Format', 'Live program'], ['Classes', '2 hours, every day'], ['Where', 'Online']],
+  facts: [['Length', '2 months'], ['Format', 'Live program'], ['Classes', '2 hours, every day'], ['Where', 'Online or in person']],
+  // When a batch has started, write the next one here and in `nextBatch` in site.js.
+  // PLACEHOLDER: the online batch needs its next start date and time.
+  batches: [
+    { name: 'In person', starts: '4 January 2027', time: '6:30 to 8:30 PM', place: 'At the academy, Moti Masjid, Bhopal' },
+    { name: 'Online', starts: 'Ask for the next date', time: null, place: 'Join live from anywhere' },
+  ],
   trailer: videos.mastery,
   // Why you should join: the three things the program teaches
   reasons: [

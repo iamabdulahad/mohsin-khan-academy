@@ -9,7 +9,7 @@ const QUESTIONS = [
   { q: 'What will I work on?', a: 'Three things: how you communicate, how you manage your personal life with Islamic values, and how to understand and start a business, including content creation.' },
   { q: 'How is this different from motivation?', a: 'Motivation fades after a few days. Here you get live classes and daily practice for two months, so you build habits instead of waiting for a good mood.' },
   { q: 'Do I need any experience before I join?', a: 'No. You don’t need business knowledge, a following or confidence in speaking. You need to attend and practise.' },
-  { q: 'Are the classes live?', a: 'Yes. The classes are live for two hours every day. They are online, so you can join from anywhere.' },
+  { q: 'Are the classes live?', a: 'Yes. The classes are live for two hours every day. Join online from anywhere, or in person at the academy in Bhopal.' },
   { q: 'How do I join?', a: <>Open the <Link to={program.path} className={link}>program page</Link> and press Access this course. You pay {program.price} securely on Razorpay.</> },
   { q: 'Can I talk to Mohsin sir personally?', a: <>Yes. Go to <Link to="/meet" className={link}>Meet</Link> and book a one-to-one consultation.</> },
 ]

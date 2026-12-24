@@ -80,7 +80,7 @@ export default function Meet() {
             <Book className="btn-sun hover:bg-paper! hover:text-ink!" />
             <a href={whatsappLink('Hello, I have a question about the one-to-one consultation.')} target="_blank" rel="noreferrer" className="btn underline underline-offset-4">Ask a question first</a>
           </div>
-          <div className="mt-9 w-full max-w-[68rem]"><Video {...videos.story} showTitle={false} /></div>
+          {videos.meet && <div className="mt-9 w-full max-w-[68rem]"><Video {...videos.meet} showTitle={false} /></div>}
         </div>
       </header>
 

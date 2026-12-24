@@ -272,6 +272,27 @@
 .reel-frame { width: min(25rem, 100%); height: 100%; max-height: 46rem; border: 0; border-radius: 0.9rem; background: var(--color-paper); }
 .reel-sound { position: absolute; top: 1.4rem; right: 0.9rem; min-height: 2.75rem; padding-inline: 0.9rem; border-radius: 0.6rem; background: rgb(11 34 57 / 0.8); color: var(--color-paper); font-weight: 650; cursor: pointer; }
 
+/* Ways to connect: four upright cards, two by two on phones. (.way is taken by the Contact page rows, so everything sits under .ways) */
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.ways .way { position: relative; display: block; aspect-ratio: 3 / 5; overflow: hidden; border-radius: 1.25rem; background: #14324f; }
+.ways .way > img, .ways .way > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.ways .way::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(transparent 35%, rgb(11 34 57 / 0.92) 88%); transition: box-shadow 0.25s; }
+.ways .way:hover::after { box-shadow: inset 0 0 0 4px var(--color-sun); }
+.way-title { position: absolute; inset: auto 0 0; z-index: 1; display: grid; justify-items: center; gap: 0.2rem; padding: 0 0.5rem 1.25rem; text-align: center; text-transform: uppercase; }
+.way-title b { font-size: clamp(1.35rem, 6.6vw, 2.6rem); font-weight: 800; line-height: 1; letter-spacing: -0.01em; }
+.way-title > span { font-size: clamp(0.72rem, 3vw, 1.05rem); font-weight: 550; letter-spacing: 0.06em; }
+@media (min-width: 56.25rem) {
+  .ways { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .way-title { padding-bottom: 2.25rem; }
+  .way-title b { font-size: clamp(1.7rem, 3vw, 2.9rem); }
+  .way-title > span { font-size: clamp(0.75rem, 1.15vw, 1.1rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ways[data-moving='true'] img { animation: way-drift 8s ease-in-out infinite alternate; }
+  .ways[data-moving='true'] li:nth-child(even) img { animation-duration: 11s; }
+}
+@keyframes way-drift { to { transform: scale(1.09); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

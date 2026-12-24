@@ -10,7 +10,7 @@ export default function StudentReels() {
   return (
     <section className="bg-mist pt-20 nav:pt-28">
       <div className="wrap flex flex-wrap items-end justify-between gap-6">
-        <h2 className="section-title max-w-[14ch]">Hear it from them.</h2>
+        <h2 className="section-title max-w-[16ch]">Hear from other participants.</h2>
         <Link to="/testimonials" className="btn btn-line">All testimonials</Link>
       </div>
       <Reels reels={real} />

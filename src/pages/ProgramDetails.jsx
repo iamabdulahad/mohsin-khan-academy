@@ -10,7 +10,7 @@ import Portrait from '../components/Portrait.jsx'
 import StudentReels from '../components/StudentReels.jsx'
 import Questions from '../components/Questions.jsx'
 
-const { name, kind, summary, price, payLink, payNote, facts, trailer, reasons, before, after, terms } = program
+const { name, kind, summary, price, payLink, payNote, facts, batches, trailer, reasons, before, after, terms } = program
 
 function Access({ className = 'btn-sun' }) {
   return <a href={payLink} target="_blank" rel="noreferrer" className={`btn ${className}`}>Access this course</a>
@@ -87,6 +87,23 @@ export default function ProgramDetails() {
             ))}
           </ol>
           <Access className="btn-sun mt-14 hover:bg-paper! hover:text-ink!" />
+        </div>
+      </section>
+
+      <section className="bg-mist py-20 nav:py-28">
+        <div className="wrap">
+          <h2 className="section-title max-w-[14ch]">Upcoming batches</h2>
+          <ul className="mt-10 grid gap-5 nav:mt-14 nav:grid-cols-2">
+            {batches.map(({ name: batch, starts, time, place }) => (
+              <li key={batch} className="flex flex-col items-start rounded-3xl bg-paper p-7 nav:p-10">
+                <h3 className="text-xl font-bold text-sky-deep">{batch}</h3>
+                <p className="mt-3 text-3xl font-extrabold leading-tight tracking-tight nav:text-4xl">{starts}</p>
+                {time && <p className="mt-2 text-2xl font-bold">{time}</p>}
+                <p className="mt-3 text-lg text-ink-soft">{place}</p>
+                <a href={whatsappLink(`Hello, I would like to join the ${batch.toLowerCase()} batch of the ${name}. Please send me the details.`)} target="_blank" rel="noreferrer" className="btn btn-line mt-7">Ask about this batch</a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

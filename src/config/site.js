@@ -31,7 +31,7 @@ export const site = {
     { label: 'Telegram', href: 'https://t.me/mohsinbinjaved' },
   ],
   // Shown in the hero until the end of the start date, then it changes to "Admissions open"
-  nextBatch: { start: '2026-12-14', label: 'New batch starts 14 December, 9 to 11 PM' },
+  nextBatch: { start: '2027-01-04', label: 'In-person batch starts 4 January, 6:30 to 8:30 PM' },
 }
 
 export const nav = [
@@ -45,7 +45,7 @@ export const nav = [
 export const whatsappLink = (message = 'Hello, I would like to know more about the program.') =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`
 
-export const ADMISSIONS_OPEN = 'Admissions open. Online classes'
+export const ADMISSIONS_OPEN = 'Admissions open. Online and in-person classes'
 
 export function batchLine(now = new Date()) {
   const { start, label } = site.nextBatch
